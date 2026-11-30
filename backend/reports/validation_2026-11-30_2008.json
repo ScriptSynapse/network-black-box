@@ -1,0 +1,206 @@
+[
+  {
+    "area": "Unit tests",
+    "check": "pytest suite",
+    "passed": true,
+    "detail": "78 passed in 9.39s (10.3 s)"
+  },
+  {
+    "area": "Scenarios",
+    "check": "demo_outage",
+    "passed": true,
+    "detail": "layer gateway (expected gateway), start error 10 s, end error 0 s, detected after 20 s"
+  },
+  {
+    "area": "Scenarios",
+    "check": "gateway_failure",
+    "passed": true,
+    "detail": "layer gateway (expected gateway), start error 0 s, end error 0 s, detected after 10 s"
+  },
+  {
+    "area": "Scenarios",
+    "check": "dns_failure",
+    "passed": true,
+    "detail": "layer dns (expected dns), start error 0 s, end error 0 s, detected after 10 s"
+  },
+  {
+    "area": "Scenarios",
+    "check": "isp_outage",
+    "passed": true,
+    "detail": "layer external (expected external), start error 0 s, end error 0 s, detected after 10 s"
+  },
+  {
+    "area": "Scenarios",
+    "check": "latency_spike",
+    "passed": true,
+    "detail": "layer degradation (expected degradation), start error 5 s, end error 5 s, detected after 15 s"
+  },
+  {
+    "area": "Scenarios",
+    "check": "packet_loss",
+    "passed": true,
+    "detail": "layer degradation (expected degradation), start error 0 s, end error 10 s, detected after 10 s"
+  },
+  {
+    "area": "Scenarios",
+    "check": "wifi_drop",
+    "passed": true,
+    "detail": "layer interface (expected interface), start error 0 s, end error 0 s, detected after 10 s"
+  },
+  {
+    "area": "False alerts",
+    "check": "simulated jitter -> incidents",
+    "passed": true,
+    "detail": "0 incidents in 120 cycles; 2 individual warning events logged"
+  },
+  {
+    "area": "Repeated incidents",
+    "check": "3 outages -> 3 separate incidents",
+    "passed": true,
+    "detail": "got ['gateway', 'dns', 'gateway']"
+  },
+  {
+    "area": "Persistence",
+    "check": "incident + timeline identical after restart",
+    "passed": true,
+    "detail": "70 measurements, 1 incident(s)"
+  },
+  {
+    "area": "Persistence",
+    "check": "incident left open by a crash is closed on restart",
+    "passed": true,
+    "detail": "closed [2]"
+  },
+  {
+    "area": "API",
+    "check": "/api/health",
+    "passed": true,
+    "detail": "median 2.1 ms, max 4.5 ms"
+  },
+  {
+    "area": "API",
+    "check": "/api/status?source=simulated",
+    "passed": true,
+    "detail": "median 4.2 ms, max 14.9 ms"
+  },
+  {
+    "area": "API",
+    "check": "/api/measurements?minutes=60",
+    "passed": true,
+    "detail": "median 3.4 ms, max 5.3 ms"
+  },
+  {
+    "area": "API",
+    "check": "/api/measurements/series?source=simulated&minutes=60",
+    "passed": true,
+    "detail": "median 4.3 ms, max 7.0 ms"
+  },
+  {
+    "area": "API",
+    "check": "/api/events",
+    "passed": true,
+    "detail": "median 2.4 ms, max 3.9 ms"
+  },
+  {
+    "area": "API",
+    "check": "/api/incidents",
+    "passed": true,
+    "detail": "median 2.1 ms, max 12.8 ms"
+  },
+  {
+    "area": "API",
+    "check": "/api/incidents/1",
+    "passed": true,
+    "detail": "median 5.0 ms, max 7.2 ms"
+  },
+  {
+    "area": "API",
+    "check": "/api/incidents/1/timeline",
+    "passed": true,
+    "detail": "median 3.9 ms, max 14.6 ms"
+  },
+  {
+    "area": "API",
+    "check": "/api/incidents/1/replay",
+    "passed": true,
+    "detail": "median 3.8 ms, max 5.8 ms"
+  },
+  {
+    "area": "API",
+    "check": "/api/simulation",
+    "passed": true,
+    "detail": "median 0.2 ms, max 0.5 ms"
+  },
+  {
+    "area": "API",
+    "check": "invalid input /api/measurements?minutes=0",
+    "passed": true,
+    "detail": "HTTP 400, code 'invalid_parameter'"
+  },
+  {
+    "area": "API",
+    "check": "invalid input /api/incidents/99999",
+    "passed": true,
+    "detail": "HTTP 404, code 'not_found'"
+  },
+  {
+    "area": "API",
+    "check": "invalid input /api/status?source=fake",
+    "passed": true,
+    "detail": "HTTP 400, code 'invalid_parameter'"
+  },
+  {
+    "area": "Storage",
+    "check": "size per probe cycle",
+    "passed": null,
+    "detail": "1642 bytes (120 cycles measured)"
+  },
+  {
+    "area": "Storage",
+    "check": "projected 24 h size (routine data is pruned after 24 h)",
+    "passed": true,
+    "detail": "28.4 MB (target < 50 MB)"
+  },
+  {
+    "area": "Real network",
+    "check": "connection",
+    "passed": null,
+    "detail": "interface WiFi, SSID Paulson's A36, signal 92%"
+  },
+  {
+    "area": "Real network",
+    "check": "gateway success rate",
+    "passed": null,
+    "detail": "100.0% of 120, median 4.0 ms, 95th pct 43.0 ms"
+  },
+  {
+    "area": "Real network",
+    "check": "external_icmp success rate",
+    "passed": null,
+    "detail": "100.0% of 120, median 42.8 ms, 95th pct 80.8 ms"
+  },
+  {
+    "area": "Real network",
+    "check": "external_tcp success rate",
+    "passed": null,
+    "detail": "100.0% of 120, median 53.6 ms, 95th pct 89.5 ms"
+  },
+  {
+    "area": "Real network",
+    "check": "dns success rate",
+    "passed": null,
+    "detail": "100.0% of 120, median 8.0 ms, 95th pct 59.8 ms"
+  },
+  {
+    "area": "Real network",
+    "check": "probe cycle duration",
+    "passed": true,
+    "detail": "median 3.30 s, max 4.10 s (must stay under the 5 s interval)"
+  },
+  {
+    "area": "Real network",
+    "check": "incidents opened during a normal period",
+    "passed": null,
+    "detail": "0 (0 expected if the network really was fine)"
+  }
+]

@@ -1,0 +1,49 @@
+# Network Black Box configuration.
+# Every value can be overridden by an environment variable (see README).
+# Monitoring targets and thresholds will be added in Phases 2 and 4.
+
+server:
+  host: 127.0.0.1        # localhost only; do not expose the API to the network
+  port: 5000
+  debug: false
+
+database:
+  path: data/blackbox.db # relative to the backend/ folder
+
+logging:
+  level: INFO            # DEBUG, INFO, WARNING, ERROR
+  file: logs/blackbox.log
+  max_bytes: 1048576     # 1 MB per log file
+  backup_count: 3        # keep 3 old log files
+
+monitor:
+  enabled: true          # start monitoring when the server starts
+  interval_s: 5          # seconds between probe cycles
+  timeout_ms: 1000      # per-probe timeout
+  gateway: ""            # empty = auto-detect; or set an IP like 192.168.1.1
+  external_host: 1.1.1.1 # used for ICMP ping and TCP connect
+  external_tcp_port: 443
+  ping_count: 4          # pings to external_host per cycle (packet loss = lost/4)
+  dns_domain: example.com
+  dns_server: ""         # empty = system resolver
+
+retention:
+  routine_hours: 24      # unpinned measurements/events older than this are deleted
+  pre_incident_s: 120    # history kept before an incident starts
+  post_incident_s: 60    # history kept after an incident ends
+  max_incidents: 200     # oldest incidents (and their pinned data) removed beyond this
+  prune_every_s: 600     # how often the cleanup runs
+
+detection:
+  gateway_rtt_warn_ms: 100   # phone hotspots jitter 3-70 ms, so 100 avoids false alarms
+  external_rtt_warn_ms: 150
+  loss_warn_pct: 10
+  loss_fail_pct: 50
+  dns_slow_ms: 500
+  window_cycles: 3           # latency/loss judged on the median/mean of this many cycles
+  open_after_cycles: 3       # consecutive problem cycles before an incident opens
+  recover_after_cycles: 3    # consecutive healthy cycles before it closes
+
+simulation:
+  interval_s: 5              # seconds between simulated cycles in real-time mode
+  seed: 42                   # same seed = same scenario every time
